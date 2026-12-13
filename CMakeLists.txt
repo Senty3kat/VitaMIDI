@@ -195,5 +195,5 @@ vita_create_self(vitamidi_combo.self vitamidi_combo)
 vita_create_vpk(vitamidi_combo.vpk VMID00004 vitamidi_combo.self
   VERSION 00.10
   NAME "VitaMIDI Combo"
-  FILE ${USBMIDI_BUILD}/psvita_usb_audio_midi_client.suprx psvita_usb_audio_midi_client.suprx
+  FILE ${USBMIDI_BUILD}/combo_client.suprx psvita_usb_audio_midi_client.suprx
 )
