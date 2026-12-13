@@ -34,7 +34,7 @@
 #include "psvita_usb_audio_midi.h"
 #include "vitamidi.h"
 
-#define APP_VERSION "0.2"
+#define APP_VERSION "0.3"
 #define SR 48000
 #define BLOCK 256
 #define VOICES 8
@@ -74,6 +74,7 @@ static volatile unsigned char own_keys[128];   /* сыграно на Vita */
 static volatile unsigned char host_keys[128];  /* пришло с компьютера */
 
 static unsigned sent_count, recv_count, send_errors;
+static volatile int in_bend = 8192, in_mod;
 static int last_write_error;
 
 /* Журнал: строки событий для экрана. */
@@ -189,7 +190,11 @@ static unsigned evq_tail;
 static void handle_in(const VitaMidiEvent *e)
 {
 	uint8_t st = e->data[0] & 0xf0;
-	if (e->size == 3 && st == 0x90 && e->data[2]) {
+	if (e->size == 3 && st == 0xe0) {
+		in_bend = (e->data[2] << 7) | e->data[1];
+	} else if (e->size == 3 && st == 0xb0 && e->data[1] == 1) {
+		in_mod = e->data[2];
+	} else if (e->size == 3 && st == 0x90 && e->data[2]) {
 		host_keys[e->data[1]] = e->data[2];
 		if (synth_on) synth_note_on(e->data[1], e->data[2]);
 	} else if (e->size == 3 && (st == 0x80 || st == 0x90)) {
@@ -210,6 +215,7 @@ static int audio_thread(SceSize args, void *argp)
 	if (port < 0) return 0;
 	while (app_running) {
 		int i, v;
+		float bend_factor = powf(2.0f, ((float)in_bend - 8192.0f) / 8192.0f);
 		if (usb_ok && host_mode && host_ok) {
 			VitaMidiEvent ev[32];
 			int n = vitamidiRead(ev, 32, 0);
@@ -241,13 +247,14 @@ static int audio_thread(SceSize args, void *argp)
 				float tri;
 				o->amp += (o->target - o->amp) * (o->target > o->amp ? 0.01f : 0.0015f);
 				if (o->amp < 0.00001f) continue;
-				o->phase += o->inc;
+				o->phase += o->inc * bend_factor;
 				if (o->phase >= 1.0f) o->phase -= 1.0f;
 				tri = o->phase < 0.5f ? 4.0f * o->phase - 1.0f : 3.0f - 4.0f * o->phase;
 				s += tri * o->amp;
 			}
 			if (s > 1) s = 1;
 			if (s < -1) s = -1;
+			s *= 1.0f - 0.35f * (float)in_mod / 127.0f;
 			buf[which][i * 2] = buf[which][i * 2 + 1] = (int16_t)(s * 32000);
 		}
 		sceKernelUnlockMutex(synth_lock, 1);
@@ -528,6 +535,24 @@ int main(void)
 			VitaMidiEvent e = evq[evq_tail % EVQ];
 			evq_tail++;
 			recv_count++;
+			{
+				uint8_t st = e.data[0] & 0xf0;
+				if (e.size == 3 && st == 0xe0) {
+					int b = (e.data[2] << 7) | e.data[1];
+					snprintf(line, sizeof(line), "<- PITCH %+d ch %d", b - 8192, e.data[0] & 0x0f);
+					log_add(line);
+				} else if (e.size == 3 && st == 0xb0) {
+					snprintf(line, sizeof(line), "<- CC %d = %d ch %d", e.data[1], e.data[2], e.data[0] & 0x0f);
+					log_add(line);
+				} else if (e.size == 3 && (st == 0x80 || st == 0x90) && e.data[2] == 0) {
+					snprintf(line, sizeof(line), "<- OFF  %s%d", NOTE_NAMES[e.data[1] % 12], e.data[1] / 12 - 1);
+					log_add(line);
+				} else {
+					snprintf(line, sizeof(line), "<- RAW %d c%d %02X %02X %02X", e.size, e.cable,
+						e.data[0], e.data[1], e.data[2]);
+					log_add(line);
+				}
+			}
 			if (e.size == 3 && (e.data[0] & 0xf0) == 0x90 && e.data[2]) {
 				snprintf(line, sizeof(line), "<- ON  %s%d vel %d", NOTE_NAMES[e.data[1] % 12],
 					e.data[1] / 12 - 1, e.data[2]);
