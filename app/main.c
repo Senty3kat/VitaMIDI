@@ -23,7 +23,7 @@
 
 #include "vitamidi.h"
 
-#define APP_VERSION "0.2"
+#define APP_VERSION "0.3"
 #define SR 48000
 #define BLOCK 256
 #define VOICES 8
@@ -317,8 +317,8 @@ int main(void)
 
 	version = vitamidiGetVersion();
 	midi_ok = version == VITAMIDI_API_VERSION;
-	if (midi_ok)
-		start_result = vitamidiStart();
+	/* Хост включаем только по X: при запуске не трогаем USB-мультиплексор. */
+	snprintf(msg, sizeof(msg), "host OFF: press X to enable");
 
 	th = sceKernelCreateThread("vitamidi_audio", audio_thread, 0x10000100 - 10, 0x10000, 0, 0, NULL);
 	if (th >= 0)
