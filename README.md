@@ -25,6 +25,10 @@ MIDI для PS Vita в обе стороны:
 
 Размеры и контрольные суммы — в [dist/README.md](dist/README.md).
 
+## VitaMIDI Combo
+
+[VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) — приложение на основе рабочего VitaMIDI Controller. Оно умеет оба режима: Vita как MIDI-клавиатура для компьютера и MIDI-клавиатура как хост для Vita. `SELECT + SQUARE` переключает режим, `X` подключает его.
+
 ## Режим 1: Vita → Ableton (Vita как MIDI-клавиатура)
 
 Vita подключается к компьютеру обычным USB-кабелем и видна как MIDI-устройство
@@ -199,6 +203,10 @@ Ready plugins and the test app are in the [`dist/`](dist/) folder — you do not
 - [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) — keyboard test on the Vita.
 
 Sizes and checksums are in [dist/README.md](dist/README.md).
+
+## VitaMIDI Combo
+
+[VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) is based on the working VitaMIDI Controller. It supports both modes: the Vita as a MIDI keyboard for a computer, and a MIDI keyboard as a USB host for the Vita. `SELECT + SQUARE` switches the mode, `X` connects it.
 
 ## Mode 1: Vita → Ableton (Vita as a MIDI keyboard)
 
