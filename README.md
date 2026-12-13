@@ -20,7 +20,7 @@ MIDI для PS Vita в обе стороны:
 Готовые плагины и приложение Combo лежат в папке [`dist/`](dist/) — скачивать Actions не нужно:
 
 - [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — Vita как MIDI-устройство для компьютера;
-- [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi_usbfix.skprx) — USB-хост для MIDI-клавиатуры;
+- [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB-хост для MIDI-клавиатуры;
 - [VitaMIDI-Combo-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.3.vpk) — проверка клавиатуры на Vita.
 
 Размеры и контрольные суммы — в [dist/README.md](dist/README.md).
@@ -101,7 +101,7 @@ pitch bend и остальные канальные сообщения в обе
 
 ### Установка
 
-1. Скачай [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi_usbfix.skprx) из папки `dist/` (или артефакт из Actions).
+1. Скачай [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) из папки `dist/` (или артефакт из Actions).
 2. `vitamidi.skprx` скопируй в `ur0:tai/`.
 3. В `ur0:tai/config.txt` под строку `*KERNEL` добавь:
    ```
@@ -198,7 +198,7 @@ MIDI for PS Vita in both directions:
 Ready plugins and the Combo app are in the [`dist/`](dist/) folder — you do not need to download Actions:
 
 - [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — the Vita as a MIDI device for a computer;
-- [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi_usbfix.skprx) — USB host for a MIDI keyboard;
+- [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB host for a MIDI keyboard;
 - [VitaMIDI-Combo-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.3.vpk) — keyboard test on the Vita.
 
 Sizes and checksums are in [dist/README.md](dist/README.md).
@@ -279,7 +279,7 @@ Orange keys are played on the Vita, blue keys came from Ableton.
 
 ### Installation
 
-1. Download [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi_usbfix.skprx) from `dist/` (or an Actions artifact).
+1. Download [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) from `dist/` (or an Actions artifact).
 2. Copy `vitamidi.skprx` to `ur0:tai/`.
 3. Add this line under `*KERNEL` in `ur0:tai/config.txt`:
    ```
