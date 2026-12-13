@@ -23,7 +23,7 @@
 
 #include "vitamidi.h"
 
-#define APP_VERSION "0.1"
+#define APP_VERSION "0.2"
 #define SR 48000
 #define BLOCK 256
 #define VOICES 8
@@ -50,7 +50,9 @@ static VitaMidiEvent evq[EVQ];
 static volatile unsigned evq_head;
 static unsigned evq_tail;
 
-static volatile unsigned latency_us;  /* от прихода пакета до обработки в аудиопотоке */
+static volatile unsigned latency_us;  /* сколько микросекунд прошло от прихода пакета до звука */
+static volatile int tx_echo;           /* Л: отправлять принятые события обратно в клавиатуру */
+static volatile uint32_t tx_sent, tx_errors;
 
 static void note_on(int note, int vel)
 {
@@ -75,6 +77,34 @@ static void note_off(int note)
 	int i;
 	for (i = 0; i < VOICES; i++)
 		if (voices[i].note == note) { voices[i].note = -1; voices[i].target = 0; }
+}
+
+static void make_event(uint8_t status, uint8_t a, uint8_t b, VitaMidiEvent *e)
+{
+	memset(e, 0, sizeof(*e));
+	e->timestamp_us = (uint64_t)sceKernelGetSystemTimeWide();
+	e->cable = 0;
+	e->data[0] = status;
+	e->data[1] = a;
+	e->data[2] = b;
+	e->size = (status & 0xf0) == 0xc0 || (status & 0xf0) == 0xd0 ||
+	          (status & 0xf0) >= 0xf0 ? 1 : 3;
+}
+
+static void send_test_sequence(void)
+{
+	VitaMidiEvent ev[6];
+	int n;
+
+	make_event(0x90, 60, 100, &ev[0]);   /* Note On  C4 */
+	make_event(0xb0, 7, 100, &ev[1]);    /* CC7 volume */
+	make_event(0xe0, 0, 64, &ev[2]);     /* Pitch Bend center */
+	make_event(0xc0, 1, 0, &ev[3]);      /* Program 1 */
+	make_event(0x80, 60, 0, &ev[4]);     /* Note Off C4 */
+	make_event(0xf8, 0, 0, &ev[5]);      /* MIDI Clock */
+	n = vitamidiWrite(ev, 6);
+	if (n >= 0) tx_sent += (unsigned)n;
+	else tx_errors++;
 }
 
 static void handle_event(const VitaMidiEvent *e)
@@ -113,6 +143,11 @@ static int audio_thread(SceSize args, void *argp)
 			}
 			for (i = 0; i < n; i++) {
 				handle_event(&ev[i]);
+				if (tx_echo && !((ev[i].data[0] == 0xf0 || ev[i].data[0] == 0xf7))) {
+					int w = vitamidiWrite(&ev[i], 1);
+					if (w >= 0) tx_sent++;
+					else tx_errors++;
+				}
 				evq[evq_head % EVQ] = ev[i];
 				evq_head++;
 			}
@@ -241,13 +276,14 @@ static void save_report(const VitaMidiStatus *st, int version, int start_result,
 		"devices_seen: %u last seen %04X:%04X class %u midi %u\n"
 		"attached: %04X:%04X ep_in %02X ep_out %02X max_packet %u\n"
 		"transfers %u packets %u events %u dropped %u errors %u last_error 0x%08X attach_result %d\n"
-		"last latency us: %u\nlast events:\n",
+		"last latency us: %u\ntx events %u tx errors %u\nlast events:\n",
 		APP_VERSION, version, (unsigned)version, (unsigned)start_result,
 		st->state, (unsigned)st->host_result,
 		st->devices_seen, st->seen_vid, st->seen_pid, st->seen_class, st->seen_is_midi,
 		st->vid, st->pid, st->ep_in, st->ep_out, st->max_packet,
 		st->transfers, st->packets, st->events, st->dropped, st->errors,
-		(unsigned)st->last_error, st->attach_result, latency_us);
+		(unsigned)st->last_error, st->attach_result, latency_us,
+		tx_sent, tx_errors);
 	for (i = 0; i < log_count && len < (int)sizeof(b) - 70; i++)
 		len += snprintf(b + len, sizeof(b) - len, "  %s\n", log_lines[i]);
 	fd = sceIoOpen("ux0:data/vitamidi/report.txt", SCE_O_WRONLY | SCE_O_CREAT | SCE_O_TRUNC, 0666);
@@ -308,6 +344,14 @@ int main(void)
 			if (host_on) { vitamidiStop(); snprintf(msg, sizeof(msg), "host OFF: USB to PC works again"); }
 			else { start_result = vitamidiStart(); snprintf(msg, sizeof(msg), "host ON: 0x%08X", (unsigned)start_result); }
 		}
+		if (midi_ok && (pressed & SCE_CTRL_L)) {
+			tx_echo = !tx_echo;
+			snprintf(msg, sizeof(msg), "TX echo to keyboard: %s", tx_echo ? "ON" : "OFF");
+		}
+		if (midi_ok && (pressed & SCE_CTRL_R)) {
+			send_test_sequence();
+			snprintf(msg, sizeof(msg), "TX test sent (see counters)");
+		}
 		if (pressed & SCE_CTRL_TRIANGLE) log_count = 0;
 		if (pressed & SCE_CTRL_SQUARE) save_report(&st, version, start_result, msg, sizeof(msg));
 
@@ -325,7 +369,7 @@ int main(void)
 		vita2d_clear_screen();
 
 		text(24, 36, C_ORANGE, "VITAMIDI TEST " APP_VERSION);
-		text(260, 36, C_DIM, "X host on/off   [] save report   /\\ clear   START exit");
+		text(260, 36, C_DIM, "X host   L echo   R TX test   [] report   /\\ clear   START exit");
 
 		if (!midi_ok) {
 			step(80, -1, "1. Plugin vitamidi.skprx", "NOT LOADED");
@@ -365,6 +409,11 @@ int main(void)
 			snprintf(line, sizeof(line), "%u events  %u dropped  %u err (last 0x%08X)  lat %u us",
 				st.events, st.dropped, st.errors, (unsigned)st.last_error, latency_us);
 			step(192, st.events ? 1 : (attached ? 0 : -1), "5. Notes arriving", line);
+
+			snprintf(line, sizeof(line), "TX %u/%u pkt  %u sent  %u err  echo %s  ep_out %02X",
+				st.tx_packets, st.tx_events, tx_sent, tx_errors,
+				tx_echo ? "ON" : "OFF", st.ep_out);
+			step(220, st.tx_packets ? 1 : (attached ? 0 : -1), "6. Sending to keyboard", line);
 		}
 
 		for (i = 0; i < log_count; i++)

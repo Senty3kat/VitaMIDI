@@ -16,6 +16,35 @@ int umidi_cin_size(uint8_t cin)
 	}
 }
 
+int umidi_encode(const VitaMidiEvent *e, uint8_t out[4])
+{
+	uint8_t st, cin, cable;
+	int i;
+
+	if (!e || e->size < 1 || e->size > 3)
+		return 0;
+	st = e->data[0] & 0xf0;
+	cable = (e->cable & 0x0f) << 4;
+
+	if (st >= 0x80 && st <= 0xe0) {
+		cin = st >> 4;                 /* канальные сообщения */
+	} else if (st == 0xf0 || st == 0xf7) {
+		cin = e->size >= 3 ? (uint8_t)(st == 0xf0 ? 4 : 7)
+		                  : (uint8_t)(e->size == 2 ? 6 : 5);
+	} else if (st == 0xf2) {
+		cin = 3;                       /* Song Position, 2 байта */
+	} else if (st == 0xf1 || st == 0xf3) {
+		cin = 2;                       /* MTC / Song Select, 1 байт */
+	} else {
+		cin = 0xf;                     /* realtime и 1-байтовые */
+	}
+
+	out[0] = cable | (cin & 0x0f);
+	for (i = 0; i < 3; i++)
+		out[i + 1] = i < e->size ? e->data[i] : 0;
+	return 1;
+}
+
 void umidi_ring_reset(UmidiRing *r)
 {
 	r->head = 0;

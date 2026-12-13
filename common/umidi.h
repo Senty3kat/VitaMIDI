@@ -17,6 +17,9 @@ typedef struct UmidiRing {
 	VitaMidiEvent ev[UMIDI_RING_SIZE];
 } UmidiRing;
 
+/* Кодирование сообщения MIDI в 4-байтовый пакет USB-MIDI 1.0. 0 — ошибка. */
+int umidi_encode(const VitaMidiEvent *e, uint8_t out[4]);
+
 void umidi_ring_reset(UmidiRing *r);
 int umidi_ring_push(UmidiRing *r, const VitaMidiEvent *e);       /* 0 — нет места */
 uint32_t umidi_ring_pop(UmidiRing *r, VitaMidiEvent *out, uint32_t max);

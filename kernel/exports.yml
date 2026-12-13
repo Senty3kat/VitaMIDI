@@ -15,3 +15,4 @@ VitaMidi:
         - vitamidiStop: 0x7A3C0003
         - vitamidiGetStatus: 0x7A3C0004
         - vitamidiRead: 0x7A3C0005
+        - vitamidiWrite: 0x7A3C0006

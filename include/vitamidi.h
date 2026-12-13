@@ -21,7 +21,7 @@
 extern "C" {
 #endif
 
-#define VITAMIDI_API_VERSION 1
+#define VITAMIDI_API_VERSION 2
 
 /* Коды ошибок (отрицательные). */
 #define VITAMIDI_ERROR_BUSY      ((int)0x80F70001) /* хост занят другим приложением */
@@ -29,6 +29,7 @@ extern "C" {
 #define VITAMIDI_ERROR_PARAM     ((int)0x80F70003)
 #define VITAMIDI_ERROR_HOST      ((int)0x80F70004) /* не удалось включить режим хоста */
 #define VITAMIDI_ERROR_MEMORY    ((int)0x80F70005)
+#define VITAMIDI_ERROR_NO_OUT    ((int)0x80F70006) /* у клавиатуры нет OUT-конечной точки */
 
 /* Одно MIDI-событие. Для нот: data[0] = 0x9n/0x8n, data[1] = нота, data[2] = сила. */
 typedef struct VitaMidiEvent {
@@ -75,6 +76,13 @@ typedef struct VitaMidiStatus {
 	uint32_t errors;        /* ошибок передачи */
 	int32_t  last_error;
 	int32_t  attach_result; /* код последней неудачной попытки подключения */
+
+	/* Отправка в клавиатуру (добавлено в API v2). */
+	uint32_t tx_packets;    /* отправлено 4-байтовых пакетов */
+	uint32_t tx_events;     /* принято в очередь событий MIDI */
+	uint32_t tx_dropped;    /* не поместилось в очередь */
+	uint32_t tx_errors;     /* ошибок передачи */
+	int32_t  tx_last_error;
 } VitaMidiStatus;
 
 /* Системные вызовы плагина. */
@@ -85,8 +93,12 @@ int vitamidiGetStatus(VitaMidiStatus *status);
 /* Возвращает число событий (0..max). timeout_us > 0 — ждать первое событие
  * не дольше указанного (не больше 1 000 000). */
 int vitamidiRead(VitaMidiEvent *events, uint32_t max, uint32_t timeout_us);
+/* Отправить стандартные MIDI-сообщения в клавиатуру. Возвращает число событий
+ * или отрицательный код ошибки. Допустимые размеры события: 1..3 байта. */
+int vitamidiWrite(VitaMidiEvent *events, uint32_t count);
 
-#define VITAMIDI_MAX_READ 64
+#define VITAMIDI_MAX_READ  64
+#define VITAMIDI_MAX_WRITE 64
 
 #ifdef __cplusplus
 }

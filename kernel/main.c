@@ -71,6 +71,13 @@ static UmidiStats g_ustats;
 static VitaMidiStatus g_status;
 static unsigned char g_in_buf[64] __attribute__((aligned(64)));
 
+/* Очередь отправки: уже закодированные 4-байтовые пакеты USB-MIDI. */
+#define TX_RING_SIZE 256
+static uint8_t g_tx_packets[TX_RING_SIZE][4];
+static volatile uint32_t g_tx_head, g_tx_tail;
+static volatile int g_tx_pending;
+static uint8_t g_tx_cur[4] __attribute__((aligned(64)));
+
 static void lock(void) { ksceKernelLockMutex(g_lock, 1, NULL); }
 static void unlock(void) { ksceKernelUnlockMutex(g_lock, 1); }
 
@@ -144,6 +151,51 @@ static void submit_read(uint32_t gen)
 /* ---------- драйвер USB ---------- */
 
 /* Ищем интерфейс Audio / MIDIStreaming с конечными точками. */
+static void submit_tx(uint32_t gen);
+
+static void on_write_done(int32_t result, int32_t count, void *arg)
+{
+	uint32_t gen = (uint32_t)arg;
+	if (!g_dev.attached || gen != g_dev.gen) {
+		g_tx_pending = 0;
+		return;
+	}
+	if (result == 0) {
+		g_status.tx_packets += count > 0 ? (uint32_t)count / 4 : 1;
+	} else {
+		g_status.tx_errors++;
+		g_status.tx_last_error = result;
+	}
+	g_tx_pending = 0;
+	submit_tx(gen);
+}
+
+static void submit_tx(uint32_t gen)
+{
+	int r, i;
+	uint32_t tail;
+
+	if (!g_dev.attached || gen != g_dev.gen || g_dev.pipe_out <= 0) {
+		g_tx_pending = 0;
+		return;
+	}
+	tail = g_tx_tail;
+	if (tail == g_tx_head) {
+		g_tx_pending = 0;
+		return;
+	}
+	for (i = 0; i < 4; i++)
+		g_tx_cur[i] = g_tx_packets[tail & (TX_RING_SIZE - 1)][i];
+	g_tx_tail = tail + 1;
+	r = ksceUsbdBulkTransfer(g_dev.pipe_out, g_tx_cur, 4,
+		on_write_done, (void *)gen);
+	if (r < 0) {
+		g_tx_pending = 0;
+		g_status.tx_errors++;
+		g_status.tx_last_error = r;
+	}
+}
+
 static SceUsbdInterfaceDescriptor *find_midi_interface(int device_id, uint8_t *last_class)
 {
 	SceUsbdInterfaceDescriptor *i;
@@ -261,6 +313,8 @@ static int attach_locked(int device_id)
 	g_status.ep_out = ep_out ? ep_out->bEndpointAddress : 0;
 	g_status.max_packet = g_dev.in_size;
 
+	g_tx_head = g_tx_tail = 0;
+	g_tx_pending = 0;
 	g_dev.gen++;
 	g_dev.attached = 1;
 	submit_read(g_dev.gen);
@@ -288,6 +342,8 @@ static int vitamidi_detach(int device_id)
 		g_dev.gen++;
 		g_dev.pipe_in = 0;
 		g_dev.pipe_out = 0;
+		g_tx_head = g_tx_tail = 0;
+		g_tx_pending = 0;
 		r = SCE_USBD_DETACH_SUCCEEDED;
 	}
 	unlock();
@@ -326,6 +382,8 @@ static void stop_locked(void)
 		g_dev.attached = 0;
 		g_dev.gen++;
 	}
+	g_tx_head = g_tx_tail = 0;
+	g_tx_pending = 0;
 	g_owner = -1;
 }
 
@@ -444,6 +502,11 @@ int vitamidiGetStatus(VitaMidiStatus *user_status)
 	st.packets = g_ustats.packets;
 	st.events = g_ustats.events;
 	st.dropped = g_ustats.dropped;
+	st.tx_packets = g_status.tx_packets;
+	st.tx_events = g_status.tx_events;
+	st.tx_dropped = g_status.tx_dropped;
+	st.tx_errors = g_status.tx_errors;
+	st.tx_last_error = g_status.tx_last_error;
 
 	if (ksceKernelMemcpyKernelToUser(user_status, &st, size) < 0)
 		r = VITAMIDI_ERROR_PARAM;
@@ -499,6 +562,64 @@ out:
 }
 
 /* ---------- загрузка модуля ---------- */
+
+int vitamidiWrite(VitaMidiEvent *user_events, uint32_t count)
+{
+	unsigned long state;
+	VitaMidiEvent ev[VITAMIDI_MAX_WRITE];
+	uint32_t i, head, n = 0;
+	int r = 0;
+
+	ENTER_SYSCALL(state);
+	if (!user_events || count == 0 || count > VITAMIDI_MAX_WRITE) {
+		r = VITAMIDI_ERROR_PARAM;
+		goto out;
+	}
+	if (g_owner >= 0 && g_owner != ksceKernelGetProcessId()) {
+		r = VITAMIDI_ERROR_NOT_OWNER;
+		goto out;
+	}
+	if (!g_dev.attached || g_dev.pipe_out <= 0) {
+		r = VITAMIDI_ERROR_NO_OUT;
+		goto out;
+	}
+	if (ksceKernelMemcpyUserToKernel(ev, user_events,
+			count * sizeof(VitaMidiEvent)) < 0) {
+		r = VITAMIDI_ERROR_PARAM;
+		goto out;
+	}
+
+	lock();
+	for (i = 0; i < count; i++) {
+		uint8_t pkt[4], j;
+		if (!umidi_encode(&ev[i], pkt)) {
+			g_status.tx_errors++;
+			continue;
+		}
+		head = g_tx_head;
+		if (head - g_tx_tail >= TX_RING_SIZE) {
+			g_status.tx_dropped++;
+			break;
+		}
+		for (j = 0; j < 4; j++)
+			g_tx_packets[head & (TX_RING_SIZE - 1)][j] = pkt[j];
+		g_tx_head = head + 1;
+		g_status.tx_events++;
+		n++;
+	}
+	unlock();
+
+	if (n > 0) {
+		int expected = 0;
+		if (__atomic_compare_exchange_n(&g_tx_pending, &expected, 1, 0,
+				__ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE))
+			submit_tx(g_dev.gen);
+	}
+	r = (int)n;
+out:
+	EXIT_SYSCALL(state);
+	return r;
+}
 
 int module_start(SceSize argc, const void *args)
 {
