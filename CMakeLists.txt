@@ -156,3 +156,44 @@ add_executable(vitamidi_controller
 else()
   message(STATUS "build-usb не найден: контроллер не собирается")
 endif()
+
+add_executable(vitamidi_combo
+  controller/combo.c
+  ${USBMIDI_DIR}/src/client/loader.c
+)
+target_include_directories(vitamidi_combo PRIVATE include ${USBMIDI_DIR}/include)
+target_compile_options(vitamidi_combo PRIVATE -std=gnu99 -O2 -Wall -Wextra -Wno-unused-parameter)
+add_dependencies(vitamidi_combo vitamidi_stubs)
+target_link_directories(vitamidi_combo PRIVATE ${CMAKE_BINARY_DIR}/vitamidi_stubs ${CMAKE_BINARY_DIR}/build-usb ${USBMIDI_BUILD})
+target_link_libraries(vitamidi_combo
+  VitaMidi_stub_weak
+  psvita_usb_audio_midi_client_stub_weak
+  vita2d
+  png
+  jpeg
+  z
+  m
+  c
+  SceAudio_stub
+  SceAppMgr_stub
+  SceAppUtil_stub
+  SceCommonDialog_stub
+  SceCtrl_stub
+  SceDisplay_stub
+  SceGxm_stub
+  SceLibKernel_stub
+  SceKernelModulemgr_stub
+  ScePgf_stub
+  ScePower_stub
+  SceSysmodule_stub
+  SceTouch_stub
+  SceKernelThreadMgr_stub
+)
+set(VITA_ELF_CREATE_FLAGS "")
+set(VITA_MAKE_FSELF_FLAGS "")
+vita_create_self(vitamidi_combo.self vitamidi_combo)
+vita_create_vpk(vitamidi_combo.vpk VMID00004 vitamidi_combo.self
+  VERSION 00.10
+  NAME "VitaMIDI Combo"
+  FILE ${USBMIDI_BUILD}/psvita_usb_audio_midi_client.suprx psvita_usb_audio_midi_client.suprx
+)
