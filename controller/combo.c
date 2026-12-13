@@ -403,7 +403,7 @@ int main(void)
 	memset(&old, 0, sizeof(old));
 	memset(&st, 0, sizeof(st));
 
-	load_result = psvitaUsbAudioMidiClientLoad("app0:psvita_usb_audio_midi_client.suprx");
+	load_result = psvitaUsbAudioMidiClientLoad("app0:combo_client.suprx");
 	host_ok = vitamidiGetVersion() == VITAMIDI_API_VERSION;
 	/* Транспорт включаем вручную: SELECT + SQUARE - режим, X - подключение. */
 	snprintf(msg, sizeof(msg), "SELECT+SQUARE: mode  X: connect");
