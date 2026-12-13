@@ -21,13 +21,13 @@ MIDI для PS Vita в обе стороны:
 
 - [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — Vita как MIDI-устройство для компьютера;
 - [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB-хост для MIDI-клавиатуры;
-- [VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) — проверка клавиатуры на Vita.
+- [VitaMIDI-Combo-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.3.vpk) — проверка клавиатуры на Vita.
 
 Размеры и контрольные суммы — в [dist/README.md](dist/README.md).
 
 ## VitaMIDI Combo
 
-[VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) — приложение на основе рабочего VitaMIDI Controller. Оно умеет оба режима: Vita как MIDI-клавиатура для компьютера и MIDI-клавиатура как хост для Vita. `SELECT + SQUARE` переключает режим, `X` подключает его.
+[VitaMIDI-Combo-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.3.vpk) — приложение на основе рабочего VitaMIDI Controller. Оно умеет оба режима: Vita как MIDI-клавиатура для компьютера и MIDI-клавиатура как хост для Vita. `SELECT + SQUARE` переключает режим, `X` подключает его.
 
 ## Режим 1: Vita → Ableton (Vita как MIDI-клавиатура)
 
@@ -108,7 +108,7 @@ pitch bend и остальные канальные сообщения в обе
    ur0:tai/vitamidi.skprx
    ```
 4. Перезагрузи Vita.
-5. Установи [VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) через VitaShell.
+5. Установи [VitaMIDI-Combo-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.3.vpk) через VitaShell.
 
 Плагин ничего не делает, пока его не попросит приложение: обычный USB
 (VitaShell USB, Content Manager) работает как раньше.
@@ -199,13 +199,13 @@ Ready plugins and the Combo app are in the [`dist/`](dist/) folder — you do no
 
 - [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — the Vita as a MIDI device for a computer;
 - [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB host for a MIDI keyboard;
-- [VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) — keyboard test on the Vita.
+- [VitaMIDI-Combo-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.3.vpk) — keyboard test on the Vita.
 
 Sizes and checksums are in [dist/README.md](dist/README.md).
 
 ## VitaMIDI Combo
 
-[VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) is based on the working VitaMIDI Controller. It supports both modes: the Vita as a MIDI keyboard for a computer, and a MIDI keyboard as a USB host for the Vita. `SELECT + SQUARE` switches the mode, `X` connects it.
+[VitaMIDI-Combo-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.3.vpk) is based on the working VitaMIDI Controller. It supports both modes: the Vita as a MIDI keyboard for a computer, and a MIDI keyboard as a USB host for the Vita. `SELECT + SQUARE` switches the mode, `X` connects it.
 
 ## Mode 1: Vita → Ableton (Vita as a MIDI keyboard)
 
@@ -286,7 +286,7 @@ Orange keys are played on the Vita, blue keys came from Ableton.
    ur0:tai/vitamidi.skprx
    ```
 4. Reboot the Vita.
-5. Install [VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) with VitaShell.
+5. Install [VitaMIDI-Combo-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.3.vpk) with VitaShell.
 
 The plugin does nothing until an app requests it: regular USB
 (VitaShell USB, Content Manager) works as before.
