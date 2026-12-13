@@ -344,11 +344,11 @@ int main(void)
 			if (host_on) { vitamidiStop(); snprintf(msg, sizeof(msg), "host OFF: USB to PC works again"); }
 			else { start_result = vitamidiStart(); snprintf(msg, sizeof(msg), "host ON: 0x%08X", (unsigned)start_result); }
 		}
-		if (midi_ok && (pressed & SCE_CTRL_L)) {
+		if (midi_ok && (pressed & SCE_CTRL_L1)) {
 			tx_echo = !tx_echo;
 			snprintf(msg, sizeof(msg), "TX echo to keyboard: %s", tx_echo ? "ON" : "OFF");
 		}
-		if (midi_ok && (pressed & SCE_CTRL_R)) {
+		if (midi_ok && (pressed & SCE_CTRL_R1)) {
 			send_test_sequence();
 			snprintf(msg, sizeof(msg), "TX test sent (see counters)");
 		}
@@ -369,7 +369,7 @@ int main(void)
 		vita2d_clear_screen();
 
 		text(24, 36, C_ORANGE, "VITAMIDI TEST " APP_VERSION);
-		text(260, 36, C_DIM, "X host   L echo   R TX test   [] report   /\\ clear   START exit");
+		text(260, 36, C_DIM, "X host   L1 echo   R1 TX test   [] report   /\\ clear   START exit");
 
 		if (!midi_ok) {
 			step(80, -1, "1. Plugin vitamidi.skprx", "NOT LOADED");
