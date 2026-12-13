@@ -1,0 +1,135 @@
+[  9%] Built target vitamidi_kernel
+[ 12%] Converting to Sony ELF vitamidi_kernel.velf
+[ 12%] Built target vitamidi_kernel-velf
+[ 15%] Creating SELF vitamidi.skprx
+[ 15%] Built target vitamidi.skprx-self
+[ 18%] Building stubs vitamidi_stubs
+[ 21%] Built target vitamidi_stubs
+[ 21%] Built target libVitaMidi_stub.a
+[ 21%] Built target libVitaMidi_stub_weak.a
+[ 24%] Building C object CMakeFiles/vitamidi_test.dir/app/main.c.obj
+[ 27%] Linking C executable vitamidi_test
+[ 27%] Built target vitamidi_test
+[ 30%] Converting to Sony ELF vitamidi_test.velf
+[ 30%] Built target vitamidi_test-velf
+[ 33%] Creating SELF vitamidi_test.self
+[ 33%] Built target vitamidi_test.self-self
+[ 36%] Generating param.sfo for vitamidi_test.vpk
+[ 39%] Building vpk vitamidi_test.vpk
+[ 39%] Built target vitamidi_test.vpk-vpk
+[ 42%] Building C object CMakeFiles/vitamidi_smoke.dir/app/main_smoke.c.obj
+[ 45%] Linking C executable vitamidi_smoke
+[ 45%] Built target vitamidi_smoke
+[ 48%] Converting to Sony ELF vitamidi_smoke.velf
+[ 48%] Built target vitamidi_smoke-velf
+[ 51%] Creating SELF vitamidi_smoke.self
+[ 51%] Built target vitamidi_smoke.self-self
+[ 54%] Generating param.sfo for vitamidi_smoke.vpk
+[ 57%] Building vpk vitamidi_smoke.vpk
+[ 57%] Built target vitamidi_smoke.vpk-vpk
+[ 60%] Building C object CMakeFiles/vitamidi_controller.dir/controller/main.c.obj
+/__w/VitaMIDI/VitaMIDI/controller/main.c: In function 'main':
+/__w/VitaMIDI/VitaMIDI/controller/main.c:84:55: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 56 [-Wformat-truncation=]
+   84 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |                                                       ^~
+......
+  486 |                                 log_add(line);
+      |                                         ~~~~           
+In function 'log_add',
+    inlined from 'main' at /__w/VitaMIDI/VitaMIDI/controller/main.c:486:5:
+/__w/VitaMIDI/VitaMIDI/controller/main.c:84:9: note: 'snprintf' output between 1 and 128 bytes into a destination of size 56
+   84 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 63%] Building C object CMakeFiles/vitamidi_controller.dir/third_party/psvita-usb-audio-midi/src/client/loader.c.obj
+[ 66%] Linking C executable vitamidi_controller
+[ 66%] Built target vitamidi_controller
+[ 69%] Converting to Sony ELF vitamidi_controller.velf
+[ 69%] Built target vitamidi_controller-velf
+[ 72%] Creating SELF vitamidi_controller.self
+[ 72%] Built target vitamidi_controller.self-self
+[ 75%] Generating param.sfo for vitamidi_controller.vpk
+[ 78%] Building vpk vitamidi_controller.vpk
+[ 78%] Built target vitamidi_controller.vpk-vpk
+[ 81%] Building C object CMakeFiles/vitamidi_combo.dir/controller/combo.c.obj
+/__w/VitaMIDI/VitaMIDI/controller/combo.c: In function 'main':
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:55: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 56 [-Wformat-truncation=]
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |                                                       ^~
+......
+  553 |                                         log_add(line);
+      |                                                 ~~~~   
+In function 'log_add',
+    inlined from 'main' at /__w/VitaMIDI/VitaMIDI/controller/combo.c:553:6:
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:9: note: 'snprintf' output between 1 and 128 bytes into a destination of size 56
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/__w/VitaMIDI/VitaMIDI/controller/combo.c: In function 'main':
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:55: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 56 [-Wformat-truncation=]
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |                                                       ^~
+......
+  553 |                                         log_add(line);
+      |                                                 ~~~~   
+In function 'log_add',
+    inlined from 'main' at /__w/VitaMIDI/VitaMIDI/controller/combo.c:553:6:
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:9: note: 'snprintf' output between 1 and 128 bytes into a destination of size 56
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/__w/VitaMIDI/VitaMIDI/controller/combo.c: In function 'main':
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:55: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 56 [-Wformat-truncation=]
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |                                                       ^~
+......
+  559 |                                 log_add(line);
+      |                                         ~~~~           
+In function 'log_add',
+    inlined from 'main' at /__w/VitaMIDI/VitaMIDI/controller/combo.c:559:5:
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:9: note: 'snprintf' output between 1 and 128 bytes into a destination of size 56
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/__w/VitaMIDI/VitaMIDI/controller/combo.c: In function 'main':
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:55: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 56 [-Wformat-truncation=]
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |                                                       ^~
+......
+  549 |                                         log_add(line);
+      |                                                 ~~~~   
+In function 'log_add',
+    inlined from 'main' at /__w/VitaMIDI/VitaMIDI/controller/combo.c:549:6:
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:9: note: 'snprintf' output between 1 and 128 bytes into a destination of size 56
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/__w/VitaMIDI/VitaMIDI/controller/combo.c: In function 'main':
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:55: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 56 [-Wformat-truncation=]
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |                                                       ^~
+......
+  546 |                                         log_add(line);
+      |                                                 ~~~~   
+In function 'log_add',
+    inlined from 'main' at /__w/VitaMIDI/VitaMIDI/controller/combo.c:546:6:
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:9: note: 'snprintf' output between 1 and 128 bytes into a destination of size 56
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/__w/VitaMIDI/VitaMIDI/controller/combo.c: In function 'main':
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:55: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 56 [-Wformat-truncation=]
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |                                                       ^~
+......
+  543 |                                         log_add(line);
+      |                                                 ~~~~   
+In function 'log_add',
+    inlined from 'main' at /__w/VitaMIDI/VitaMIDI/controller/combo.c:543:6:
+/__w/VitaMIDI/VitaMIDI/controller/combo.c:88:9: note: 'snprintf' output between 1 and 128 bytes into a destination of size 56
+   88 |         snprintf(log_lines[0], sizeof(log_lines[0]), "%s", s);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 84%] Building C object CMakeFiles/vitamidi_combo.dir/third_party/psvita-usb-audio-midi/src/client/loader.c.obj
+[ 87%] Linking C executable vitamidi_combo
+[ 87%] Built target vitamidi_combo
+[ 90%] Converting to Sony ELF vitamidi_combo.velf
+[ 90%] Built target vitamidi_combo-velf
+[ 93%] Creating SELF vitamidi_combo.self
+[ 93%] Built target vitamidi_combo.self-self
+[ 96%] Generating param.sfo for vitamidi_combo.vpk
+[100%] Building vpk vitamidi_combo.vpk
+[100%] Built target vitamidi_combo.vpk-vpk
