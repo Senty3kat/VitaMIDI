@@ -81,7 +81,41 @@ vita_create_vpk(vitamidi_test.vpk ${VITA_TITLEID} vitamidi_test.self
 set(USBMIDI_DIR ${CMAKE_SOURCE_DIR}/third_party/psvita-usb-audio-midi)
 set(USBMIDI_BUILD ${CMAKE_SOURCE_DIR}/build-usb CACHE PATH "сборка psvita-usb-audio-midi")
 if(EXISTS ${USBMIDI_BUILD}/psvita_usb_audio_midi_client.suprx)
-  add_executable(vitamidi_controller
+  add_executable(vitamidi_smoke app/main_smoke.c)
+target_include_directories(vitamidi_smoke PRIVATE include)
+target_compile_options(vitamidi_smoke PRIVATE -std=gnu99 -O2 -Wall -Wextra -Wno-unused-parameter)
+add_dependencies(vitamidi_smoke vitamidi_stubs)
+target_link_directories(vitamidi_smoke PRIVATE ${CMAKE_BINARY_DIR}/vitamidi_stubs ${CMAKE_BINARY_DIR})
+target_link_libraries(vitamidi_smoke
+  VitaMidi_stub_weak
+  vita2d
+  png
+  jpeg
+  z
+  m
+  c
+  SceAudio_stub
+  SceAppMgr_stub
+  SceAppUtil_stub
+  SceCommonDialog_stub
+  SceCtrl_stub
+  SceDisplay_stub
+  SceGxm_stub
+  SceLibKernel_stub
+  ScePgf_stub
+  ScePower_stub
+  SceSysmodule_stub
+  SceKernelThreadMgr_stub
+)
+set(VITA_ELF_CREATE_FLAGS "")
+set(VITA_MAKE_FSELF_FLAGS "")
+vita_create_self(vitamidi_smoke.self vitamidi_smoke)
+vita_create_vpk(vitamidi_smoke.vpk VMID00003 vitamidi_smoke.self
+  VERSION 00.10
+  NAME "VitaMIDI Smoke"
+)
+
+add_executable(vitamidi_controller
     controller/main.c
     ${USBMIDI_DIR}/src/client/loader.c
   )

@@ -73,6 +73,8 @@ jobs:
           VC=$(sed -n 's/^#define APP_VERSION "\(.*\)"/\1/p' controller/main.c)
           cp build/vitamidi_test.vpk "out/VitaMIDI-Test-v${VT}.vpk" 2>/dev/null || true
           cp build/vitamidi_controller.vpk "out/VitaMIDI-Controller-v${VC}.vpk" 2>/dev/null || true
+          VS=$(sed -n 's/^#define APP_VERSION "\(.*\)"/\1/p' app/main_smoke.c)
+          cp build/vitamidi_smoke.vpk "out/VitaMIDI-Smoke-v${VS}.vpk" 2>/dev/null || true
           cp build-usb/psvita_usb_audio_midi.skprx out/ 2>/dev/null || true
           cp README.md out/ 2>/dev/null || true
           ls -la out
