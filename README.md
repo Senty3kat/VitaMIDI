@@ -21,7 +21,7 @@ MIDI для PS Vita в обе стороны:
 
 - [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — Vita как MIDI-устройство для компьютера;
 - [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB-хост для MIDI-клавиатуры;
-- [VitaMIDI-Test-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.2.vpk) — проверка клавиатуры на Vita.
+- [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) — проверка клавиатуры на Vita.
 
 Размеры и контрольные суммы — в [dist/README.md](dist/README.md).
 
@@ -103,7 +103,7 @@ pitch bend и остальные канальные сообщения в обе
    ur0:tai/vitamidi.skprx
    ```
 4. Перезагрузи Vita.
-5. Установи [VitaMIDI-Test-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.2.vpk) через VitaShell.
+5. Установи [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) через VitaShell.
 
 Плагин ничего не делает, пока его не попросит приложение: обычный USB
 (VitaShell USB, Content Manager) работает как раньше.
@@ -123,6 +123,8 @@ pitch bend и остальные канальные сообщения в обе
 
 **Квадрат** сохраняет отчёт в `ux0:data/vitamidi/report.txt` — пришли его, если
 что-то не работает.
+
+Хост теперь не включается автоматически: при запуске на экране будет `host OFF`, режим хоста включается кнопкой **X** уже внутри программы.
 
 Для проверки отправки нажми **L1** — принятые события будут уходить обратно в клавиатуру. Кнопка **R1** отправляет фиксированную посылку: Note On, CC7, Pitch Bend, Program Change, Note Off и MIDI Clock. В отчёте и на экране видны счётчики `tx`, а также `ep_out` — ненулевой адрес означает, что у клавиатуры есть канал для приёма данных.
 
@@ -192,7 +194,7 @@ Ready plugins and the test app are in the [`dist/`](dist/) folder — you do not
 
 - [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — the Vita as a MIDI device for a computer;
 - [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB host for a MIDI keyboard;
-- [VitaMIDI-Test-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.2.vpk) — keyboard test on the Vita.
+- [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) — keyboard test on the Vita.
 
 Sizes and checksums are in [dist/README.md](dist/README.md).
 
@@ -274,7 +276,7 @@ Orange keys are played on the Vita, blue keys came from Ableton.
    ur0:tai/vitamidi.skprx
    ```
 4. Reboot the Vita.
-5. Install [VitaMIDI-Test-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.2.vpk) with VitaShell.
+5. Install [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) with VitaShell.
 
 The plugin does nothing until an app requests it: regular USB
 (VitaShell USB, Content Manager) works as before.
@@ -294,6 +296,8 @@ Launch **VitaMIDI Test**. There are 5 steps on screen; a green square means "yes
 
 **Square** saves a report to `ux0:data/vitamidi/report.txt` — send it if something
 does not work.
+
+The host is no longer enabled automatically: startup shows `host OFF`, and the host mode is enabled with **X** inside the app.
 
 To test sending, press **L1**: received events are echoed back to the keyboard. **R1** sends a fixed burst: Note On, CC7, Pitch Bend, Program Change, Note Off and MIDI Clock. The report and the screen show `tx` counters and `ep_out`; a nonzero `ep_out` means the keyboard has an endpoint for receiving data.
 
