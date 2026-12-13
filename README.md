@@ -9,6 +9,16 @@ MIDI для PS Vita в обе стороны:
 > Экспериментальный kernel-код. Ставь на свой риск. Если Vita не загружается —
 > держи **L** при включении (плагины не грузятся), убери строку из `config.txt`.
 
+## Готовые файлы для скачивания
+
+Готовые плагины и тестовое приложение лежат в папке [`dist/`](dist/) — скачивать Actions не нужно:
+
+- [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — Vita как MIDI-устройство для компьютера;
+- [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB-хост для MIDI-клавиатуры;
+- [VitaMIDI-Test-v0.1.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.1.vpk) — проверка клавиатуры на Vita.
+
+Размеры и контрольные суммы — в [dist/README.md](dist/README.md).
+
 ## Режим 1: Vita → Ableton (Vita как MIDI-клавиатура)
 
 Vita подключается к компьютеру обычным USB-кабелем и видна как MIDI-устройство
@@ -20,7 +30,7 @@ pitch bend и остальные канальные сообщения в обе
 
 ### Установка
 
-1. Скачай артефакт `vitamidi` из последней сборки (вкладка **Actions**).
+1. Скачай [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) из папки `dist/` (или артефакт из Actions).
 2. `psvita_usb_audio_midi.skprx` положи в `ur0:tai/` и добавь под `*KERNEL` в `ur0:tai/config.txt`:
    ```
    ur0:tai/psvita_usb_audio_midi.skprx
@@ -80,15 +90,14 @@ pitch bend и остальные канальные сообщения в обе
 
 ### Установка
 
-1. Скачай артефакт `vitamidi` из последней сборки GitHub Actions
-   (вкладка **Actions** → верхний зелёный запуск → **Artifacts**).
+1. Скачай [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) из папки `dist/` (или артефакт из Actions).
 2. `vitamidi.skprx` скопируй в `ur0:tai/`.
 3. В `ur0:tai/config.txt` под строку `*KERNEL` добавь:
    ```
    ur0:tai/vitamidi.skprx
    ```
 4. Перезагрузи Vita.
-5. Установи `vitamidi_test.vpk` через VitaShell.
+5. Установи [VitaMIDI-Test-v0.1.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.1.vpk) через VitaShell.
 
 Плагин ничего не делает, пока его не попросит приложение: обычный USB
 (VitaShell USB, Content Manager) работает как раньше.
