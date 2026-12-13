@@ -34,7 +34,9 @@ Vita подключается к компьютеру обычным USB-каб�
 pitch bend и остальные канальные сообщения в обе стороны
 (подробности — `third_party/psvita-usb-audio-midi/VITAMIDI_CHANGES.md`). DS-8 с ним тоже работает.
 
-### Установка
+#Если тест падает на старте, установи [VitaMIDI-Smoke-v0.4.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Smoke-v0.4.vpk) и напиши, запускается ли он.
+
+## Установка
 
 1. Скачай [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) из папки `dist/` (или артефакт из Actions).
 2. `psvita_usb_audio_midi.skprx` положи в `ur0:tai/` и добавь под `*KERNEL` в `ur0:tai/config.txt`:
@@ -207,7 +209,9 @@ extended in VitaMIDI: the original sends only clock, this version sends notes, C
 pitch bend and other channel messages in both directions
 (see `third_party/psvita-usb-audio-midi/VITAMIDI_CHANGES.md`). DS-8 also works with it.
 
-### Installation
+#If the test crashes at launch, install [VitaMIDI-Smoke-v0.4.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Smoke-v0.4.vpk) and tell me whether it starts.
+
+## Installation
 
 1. Download [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) from `dist/` (or an Actions artifact).
 2. Put `psvita_usb_audio_midi.skprx` in `ur0:tai/` and add this line under `*KERNEL` in `ur0:tai/config.txt`:
