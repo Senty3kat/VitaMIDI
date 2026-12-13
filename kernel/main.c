@@ -390,9 +390,11 @@ static void stop_locked(void)
 static int proc_exit(SceUID pid, SceProcEventInvokeParam1 *param, int arg)
 {
 	(void)param; (void)arg;
-	if (pid == g_owner) {
+	/* Приложение может быть закрыт без вызова vitamidiStop(): возвращаем USB
+	 * и если владелец неизвестен, но хост ещё включён. */
+	if (g_host_on && (g_owner < 0 || g_owner == pid)) {
 		lock();
-		if (pid == g_owner)
+		if (g_host_on && (g_owner < 0 || g_owner == pid))
 			stop_locked();
 		unlock();
 	}
@@ -412,8 +414,14 @@ static const SceProcEventHandler g_proc = {
 static int sys_event(int resume, int eventid, void *args, void *opt)
 {
 	(void)eventid; (void)args; (void)opt;
-	if (resume && g_host_on)
-		host_select(1); /* после сна режим хоста сбрасывается */
+	if (!g_host_on)
+		return 0;
+	lock();
+	/* На соне отдаём мультиконнектор системе (VitaShell USB),
+	 * при возврате в приложение забираем его обратно. */
+	int r = host_select(resume ? 1 : 0);
+	g_status.host_result = r;
+	unlock();
 	return 0;
 }
 
