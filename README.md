@@ -17,11 +17,11 @@ MIDI для PS Vita в обе стороны:
 
 ## Готовые файлы для скачивания
 
-Готовые плагины и тестовое приложение лежат в папке [`dist/`](dist/) — скачивать Actions не нужно:
+Готовые плагины и приложение Combo лежат в папке [`dist/`](dist/) — скачивать Actions не нужно:
 
 - [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — Vita как MIDI-устройство для компьютера;
 - [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB-хост для MIDI-клавиатуры;
-- [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) — проверка клавиатуры на Vita.
+- [VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) — проверка клавиатуры на Vita.
 
 Размеры и контрольные суммы — в [dist/README.md](dist/README.md).
 
@@ -38,7 +38,6 @@ Vita подключается к компьютеру обычным USB-каб�
 pitch bend и остальные канальные сообщения в обе стороны
 (подробности — `third_party/psvita-usb-audio-midi/VITAMIDI_CHANGES.md`). DS-8 с ним тоже работает.
 
-#Если тест падает на старте, установи [VitaMIDI-Smoke-v0.4.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Smoke-v0.4.vpk) и напиши, запускается ли он.
 
 ## Установка
 
@@ -109,7 +108,7 @@ pitch bend и остальные канальные сообщения в обе
    ur0:tai/vitamidi.skprx
    ```
 4. Перезагрузи Vita.
-5. Установи [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) через VitaShell.
+5. Установи [VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) через VitaShell.
 
 Плагин ничего не делает, пока его не попросит приложение: обычный USB
 (VitaShell USB, Content Manager) работает как раньше.
@@ -196,11 +195,11 @@ MIDI for PS Vita in both directions:
 
 ## Ready-to-download files
 
-Ready plugins and the test app are in the [`dist/`](dist/) folder — you do not need to download Actions:
+Ready plugins and the Combo app are in the [`dist/`](dist/) folder — you do not need to download Actions:
 
 - [psvita_usb_audio_midi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/psvita_usb_audio_midi.skprx) — the Vita as a MIDI device for a computer;
 - [vitamidi.skprx](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/vitamidi.skprx) — USB host for a MIDI keyboard;
-- [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) — keyboard test on the Vita.
+- [VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) — keyboard test on the Vita.
 
 Sizes and checksums are in [dist/README.md](dist/README.md).
 
@@ -217,7 +216,6 @@ extended in VitaMIDI: the original sends only clock, this version sends notes, C
 pitch bend and other channel messages in both directions
 (see `third_party/psvita-usb-audio-midi/VITAMIDI_CHANGES.md`). DS-8 also works with it.
 
-#If the test crashes at launch, install [VitaMIDI-Smoke-v0.4.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Smoke-v0.4.vpk) and tell me whether it starts.
 
 ## Installation
 
@@ -288,7 +286,7 @@ Orange keys are played on the Vita, blue keys came from Ableton.
    ur0:tai/vitamidi.skprx
    ```
 4. Reboot the Vita.
-5. Install [VitaMIDI-Test-v0.3.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Test-v0.3.vpk) with VitaShell.
+5. Install [VitaMIDI-Combo-v0.2.vpk](https://github.com/Senty3kat/VitaMIDI/raw/main/dist/VitaMIDI-Combo-v0.2.vpk) with VitaShell.
 
 The plugin does nothing until an app requests it: regular USB
 (VitaShell USB, Content Manager) works as before.
